@@ -16,3 +16,6 @@ Real DSA/LeetCode practice in Python — not just clean final solutions, but the
 ## Patterns covered so far
 
 - Hashmap / dictionary — see `notes/01-hashmap.md`
+- Greedy / heap — see `notes/02-greedy-heap.md`
+- Binary search — see `notes/03-binary-search.md`
+- Stack — see `notes/04-stack.md`
