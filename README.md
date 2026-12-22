@@ -19,3 +19,4 @@ Real DSA/LeetCode practice in Python — not just clean final solutions, but the
 - Greedy / heap — see `notes/02-greedy-heap.md`
 - Binary search — see `notes/03-binary-search.md`
 - Stack — see `notes/04-stack.md`
+- Linked List — see `notes/05-linked-list.md`
