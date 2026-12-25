@@ -32,3 +32,13 @@ Verified with a real client, not just a local test — connected via `claude mcp
 | `notes://greedy-heap` | Greedy + Heap |
 
 All 5 came back correctly, each resolving to its own real file's content — see `notes/01-resources.md` for the full session writeup.
+
+### Session 2 — Resource Templates (2026-12-22)
+
+Built `code/template_server.py`: a true Resource Template (`code://{slug}`) over `leet-journal/code/`, which (unlike the notes folder) keeps growing every time I solve a new problem — the actual case a template is for. One function, registered once, resolves whichever slug a client asks for at request time instead of a fixed list built ahead of time, which also means the late-binding bug from Session 1 can't happen here (there's no loop defining multiple functions).
+
+Found and fixed a real bug myself: my first version matched filenames with `endswith(f"_{slug}.py")`, which is a suffix check, not an exact-name check — `"01_two_sum.py".endswith("_sum.py")` is `True` even though the real slug is `two_sum`, not `sum`. Fixed by splitting the filename on the first `_` with `.stem.partition("_")[2]` and comparing the result to the slug exactly (`==`), not as a suffix.
+
+Verified with a real client the same way as Session 1 — connected via `claude mcp add` and asked Claude directly to `read_resource` on `code://two_sum`:
+
+It correctly resolved to `01_two_sum.py` and returned its real content, confirming the full chain works end to end — see `notes/02-resource-templates.md` for the full session writeup.
